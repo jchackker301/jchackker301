@@ -1,0 +1,55 @@
+{
+  "name": "Ivory-R",
+  "finish": "riven",
+  "base": [
+    0.5749,
+    0.5671,
+    0.5382
+  ],
+  "dark": [
+    0.4003,
+    0.3929,
+    0.3665
+  ],
+  "accent": [
+    0.5057,
+    0.483,
+    0.4341
+  ],
+  "light": [
+    0.7399,
+    0.7293,
+    0.6843
+  ],
+  "accent_share": 0.174,
+  "speckle": 0.367,
+  "cloud": 0.193,
+  "stretch": 1.7,
+  "direction_deg": 76.3,
+  "wisp": 0.101,
+  "fleck": 0.007,
+  "mottle": 0.3,
+  "roughness": 0.808,
+  "riven_depth_mm": 2.5,
+  "size_mm": [
+    600,
+    600,
+    50
+  ],
+  "source_photos": [
+    "13.jpg",
+    "15.jpg"
+  ],
+  "style": {
+    "Direction": 0,
+    "Stretch": 1.0,
+    "Cloud Amount": 0.0,
+    "Accent Amount": 0.377,
+    "Wisp Amount": 0.15,
+    "Edge Mottle": 0.513,
+    "Fleck Amount": 0.0,
+    "Speckle": 0.593
+  },
+  "style_notes": "near-white even body, very faint clouds, fine grain, subtle riven ledges",
+  "last_match": 78.2
+}
