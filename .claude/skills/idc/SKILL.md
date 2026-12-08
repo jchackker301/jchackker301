@@ -17,7 +17,7 @@ No reasons. No explanations. Just do it.
 
 Failure is not acceptable.
 
-Do it right and do it properly. Use the most token-saving approach, and always try to reduce token consumption.
+Do it right and do it properly.
 
 Always bake the learned fix into this skill.
 
