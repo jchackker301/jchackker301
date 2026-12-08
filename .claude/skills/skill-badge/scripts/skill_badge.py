@@ -44,53 +44,56 @@ def main():
     square = ratio == "1:1"
     W, H = (1000, 1000) if square else (1200, 420)
     P = 90 if square else 70
-    s = 1.0 if square else 0.6          # type scale for the wide layout
 
+    f_label = font(REG, 30)
+    f_name = font(BOLD, 230 if square else 135)
+    f_link = font(REG, 38 if square else 28)
+    f_use = font(REG, 34 if square else 24)
+
+    def layout(d, y):
+        """Draw the badge block starting at y. Returns the bottom y."""
+        spaced(d, (P, y), "SKILL", f_label, GREY, 6)
+        y += 90 if square else 60
+
+        fn, size = f_name, f_name.size
+        while d.textlength(name, font=fn) > W - 2 * P and size > 40:
+            size -= 4
+            fn = font(BOLD, size)
+        cap = d.textbbox((0, 0), name, font=fn)
+        d.text((P, y), name, font=fn, fill=WHITE)
+        y += (cap[3] - cap[1]) + (70 if square else 40)
+
+        d.line([(P, y), (P + 120, y)], fill=WHITE, width=4)
+        y += 50 if square else 30
+
+        for line in wrap_link(d, link, f_link, W - 2 * P):
+            d.text((P, y), line, font=f_link, fill=ACCENT)
+            y += f_link.size + 14
+
+        if usage:
+            y += 30 if square else 20
+            cur, lines = "", []
+            for w in usage.split():
+                test = (cur + " " + w).strip()
+                if d.textlength(test, font=f_use) > W - 2 * P and cur:
+                    lines.append(cur)
+                    cur = w
+                else:
+                    cur = test
+            if cur:
+                lines.append(cur)
+            for line in lines:
+                d.text((P, y), line, font=f_use, fill=WHITE)
+                y += f_use.size + 12
+        return y
+
+    # Pass 1: measure the block height, Pass 2: draw it vertically centered
+    probe = ImageDraw.Draw(Image.new("RGB", (W, H)))
+    top = 0
+    height = layout(probe, top) - top
     img = Image.new("RGB", (W, H), (0, 0, 0))
     d = ImageDraw.Draw(img)
-
-    f_label = font(REG, int(30 * (1 if square else 1)))
-    f_name = font(BOLD, 230 if square else 135)
-    f_link = font(REG, int(38 if square else 28))
-
-    # Hierarchy: label (small, tracked, grey) -> name (huge, bold) -> rule -> link (readable, grey-blue)
-    y = 290 if square else P
-    spaced(d, (P, y), "SKILL", f_label, GREY, 6)
-    y += 90 if square else 60
-
-    # Name: shrink only if it would overflow the width
-    fn = f_name
-    size = f_name.size
-    while d.textlength(name, font=fn) > W - 2 * P and size > 40:
-        size -= 4
-        fn = font(BOLD, size)
-    cap = d.textbbox((0, 0), name, font=fn)
-    d.text((P, y), name, font=fn, fill=WHITE)
-    y += (cap[3] - cap[1]) + (70 if square else 40)
-
-    d.line([(P, y), (P + 120, y)], fill=WHITE, width=4)
-    y += 50 if square else 30
-
-    for line in wrap_link(d, link, f_link, W - 2 * P):
-        d.text((P, y), line, font=f_link, fill=ACCENT)
-        y += f_link.size + 14
-
-    if usage:
-        y += 30 if square else 20
-        f_use = font(REG, 34 if square else 24)
-        words, lines, cur = usage.split(), [], ""
-        for w in words:
-            test = (cur + " " + w).strip()
-            if d.textlength(test, font=f_use) > W - 2 * P and cur:
-                lines.append(cur)
-                cur = w
-            else:
-                cur = test
-        if cur:
-            lines.append(cur)
-        for line in lines:
-            d.text((P, y), line, font=f_use, fill=WHITE)
-            y += f_use.size + 12
+    layout(d, (H - height) // 2)
 
     img.save(out, "PNG")
     print(out)
