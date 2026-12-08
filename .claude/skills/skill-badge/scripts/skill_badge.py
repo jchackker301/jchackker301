@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Render a black PNG box showing a skill name and its link.
-Usage: skill_badge.py NAME LINK OUT.png [1:1|wide]  (default wide)
+"""Minimal black PNG badge: label, skill name, link.
+Usage: skill_badge.py NAME LINK OUT.png [1:1|wide]   (default: wide)
 """
 import sys
 from PIL import Image, ImageDraw, ImageFont
 
-FONT_B = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-FONT_R = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+WHITE, GREY, ACCENT = (255, 255, 255), (130, 130, 130), (120, 180, 255)
 
 def font(path, size):
     try:
@@ -14,26 +15,65 @@ def font(path, size):
     except OSError:
         return ImageFont.load_default()
 
+def wrap_link(d, text, f, max_w):
+    """Break on '/' so the link wraps cleanly instead of shrinking."""
+    parts, lines, cur = text.split("/"), [], ""
+    for i, p in enumerate(parts):
+        piece = p + ("/" if i < len(parts) - 1 else "")
+        if cur and d.textlength(cur + piece, font=f) > max_w:
+            lines.append(cur)
+            cur = piece
+        else:
+            cur += piece
+    if cur:
+        lines.append(cur)
+    return lines
+
+def spaced(d, xy, text, f, fill, track):
+    x, y = xy
+    for ch in text:
+        d.text((x, y), ch, font=f, fill=fill)
+        x += d.textlength(ch, font=f) + track
+
 def main():
     if len(sys.argv) not in (4, 5):
         sys.exit(__doc__)
     name, link, out = sys.argv[1:4]
     ratio = sys.argv[4] if len(sys.argv) == 5 else "wide"
-    W, H, PAD = (1000, 1000, 60) if ratio == "1:1" else (900, 260, 40)
+    square = ratio == "1:1"
+    W, H = (1000, 1000) if square else (1200, 420)
+    P = 90 if square else 70
+    s = 1.0 if square else 0.6          # type scale for the wide layout
+
     img = Image.new("RGB", (W, H), (0, 0, 0))
     d = ImageDraw.Draw(img)
-    d.rectangle([4, 4, W - 5, H - 5], outline=(255, 255, 255), width=3)
-    f_name = font(FONT_B, 110 if ratio == "1:1" else 64)
-    size = 44 if ratio == "1:1" else 30
-    while size > 12 and d.textlength(link, font=font(FONT_R, size)) > W - 2 * PAD:
-        size -= 1
-    f_link = font(FONT_R, size)
-    if ratio == "1:1":
-        d.text((W // 2, H // 2 - 60), name, font=f_name, fill=(255, 255, 255), anchor="mm")
-        d.text((W // 2, H // 2 + 60), link, font=f_link, fill=(120, 180, 255), anchor="mm")
-    else:
-        d.text((PAD, 60), name, font=f_name, fill=(255, 255, 255))
-        d.text((PAD, 160), link, font=f_link, fill=(120, 180, 255))
+
+    f_label = font(REG, int(30 * (1 if square else 1)))
+    f_name = font(BOLD, 230 if square else 135)
+    f_link = font(REG, int(38 if square else 28))
+
+    # Hierarchy: label (small, tracked, grey) -> name (huge, bold) -> rule -> link (readable, grey-blue)
+    y = 290 if square else P
+    spaced(d, (P, y), "SKILL", f_label, GREY, 6)
+    y += 90 if square else 60
+
+    # Name: shrink only if it would overflow the width
+    fn = f_name
+    size = f_name.size
+    while d.textlength(name, font=fn) > W - 2 * P and size > 40:
+        size -= 4
+        fn = font(BOLD, size)
+    cap = d.textbbox((0, 0), name, font=fn)
+    d.text((P, y), name, font=fn, fill=WHITE)
+    y += (cap[3] - cap[1]) + (70 if square else 40)
+
+    d.line([(P, y), (P + 120, y)], fill=WHITE, width=4)
+    y += 50 if square else 30
+
+    for line in wrap_link(d, link, f_link, W - 2 * P):
+        d.text((P, y), line, font=f_link, fill=ACCENT)
+        y += f_link.size + 14
+
     img.save(out, "PNG")
     print(out)
 
