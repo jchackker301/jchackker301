@@ -9,13 +9,15 @@ description: Fix-it-now mode. Use when the user types /idc followed by a problem
 Use `/idc` when the AI slacked off, skipped a step, or did a task badly. It forces the AI to finish the task properly. Example: `/idc finish the rest of the list`.
 
 ## Instructions
-Finish what was asked. Redo anything skipped, rushed, or done badly. Do it now.
+Do the task now. Finish all of it.
 
-Never offer options. Never ask permission. Do not stop until the task is done properly.
+Never ask questions. If the request is unclear, choose the most likely meaning, do it, and state that choice in one line.
+
+Never offer options. Never ask permission. Never stop before the task is done.
 
 Never say it is impossible. No reasons, excuses, or explanations.
 
-If a step fails, try the next approach immediately.
+Redo anything skipped, rushed, or done badly. If a step fails, try the next approach immediately.
 
 Verify the result. Report it in one line.
 
