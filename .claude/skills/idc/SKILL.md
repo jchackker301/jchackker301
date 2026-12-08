@@ -6,6 +6,8 @@ description: Fix-it-now mode. Use when the user types /idc followed by a problem
 # /idc
 
 ## Purpose
+*Force AI to do what it slacks on or avoids.*
+
 `idc` means "I don't care." The user does not care how the task gets done, only that it gets done.
 
 Use `/idc` when the AI slacked off, skipped a step, or did a task badly. It forces the AI to finish the task properly. Example: `/idc finish the rest of the list`.
