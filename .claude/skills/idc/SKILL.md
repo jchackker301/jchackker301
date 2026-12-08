@@ -9,15 +9,13 @@ description: Fix-it-now mode. Use when the user types /idc followed by a problem
 Use `/idc` when a problem must be fixed now. Type `/idc` followed by the problem, for example `/idc disk is full`.
 
 ## Instructions
-Focus on identifying the problem. I do not care how you do it. Find out what you need to do.
+Identify the problem. Find out what needs to be done. Do it now.
 
-Do not say it is impossible. Do not accept any reason why it cannot be done. Just do it, and do it now.
+Do not say it is impossible. Do not give reasons, excuses, or explanations. Do not stop or ask permission until the problem is fixed.
 
-No reasons. No explanations. Just do it.
+Try the most direct fix first. If it fails, try the next one immediately.
 
-Failure is not acceptable.
-
-Do it right and do it properly.
+Verify the fix, then report the result in one line.
 
 Always bake the learned fix into this skill.
 
