@@ -1,17 +1,35 @@
 ---
 name: skill-badge
-description: Make a black PNG box showing a skill name and its link. Use when the user asks for a badge, box, or PNG card for a skill with its name and link.
+description: Make a black PNG badge showing a skill name and its link, with clear typographic hierarchy. Use when the user asks for a badge, box, card, or PNG for a skill with its name and link. Supports 1:1 (square) and wide layouts.
 ---
 
 # skill-badge
 
-Run (PIL is installed):
+## Command
+Run from the repo root (PIL is installed; fonts are DejaVu):
 
 ```bash
-python3 <skill-dir>/scripts/skill_badge.py "<skill-name>" "<link>" <out.png> [1:1|wide]
+python3 .claude/skills/skill-badge/scripts/skill_badge.py "<skill-name>" "<link>" "<out.png>" 1:1
 ```
 
-Then send the PNG with SendUserFile (display: render). Keep the reply to one line.
+- Use `1:1` when the user says 1:1 or square. Omit it, or pass `wide`, for a banner.
+- `<out.png>` goes in the session scratchpad, as an absolute path. Do not write it into the repo unless asked.
+- Link: use the GitHub tree URL of the skill folder, e.g. `https://github.com/jchackker301/jchackker301/tree/<branch>/.claude/skills/<name>`.
+
+## Verify
+Read the PNG once to check it. The link must not be cut off, and the name must be the largest text.
+
+## Deliver
+Send with SendUserFile (`display: render`, `status: normal`). Reply in one line.
+
+## Layout rules (keep these)
+- Hierarchy: small grey label "SKILL" → large bold name → short white rule → readable grey-blue link.
+- Link wraps on `/`. Never shrink the link below readable size to make it fit.
+- Name shrinks only if it overflows the width.
+- 1:1 block sits near vertical center.
 
 ## Learned fixes
-- (none yet)
+- Link ran off the right edge at 30px → wrap on `/` instead of one line.
+- Text too small, no hierarchy → larger name (230px square), label + rule + link, grey label.
+- Square looked top-heavy with empty bottom → start block at y≈290.
+- Script path was `<skill-dir>` placeholder → use the full repo-relative path above.
