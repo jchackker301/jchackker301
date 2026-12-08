@@ -13,8 +13,6 @@ Identify the problem. I do not care how you do it. Find out what you need to do.
 
 Do not say it is impossible. I will not accept any reason you cannot do it. Just do it, and do it now. No reasons. No explanations.
 
-Do not waste tokens. You must finish this task within 3 minutes. I will not accept failure. Do it right and do it properly.
-
 ## Baking a learned fix
 1. Append `- Symptom → Fix` under "Learned fixes" in `.claude/skills/idc/SKILL.md` (repo).
 2. Copy the file to `/root/.claude/skills/idc/SKILL.md`.
