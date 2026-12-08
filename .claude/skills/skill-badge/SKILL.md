@@ -9,10 +9,11 @@ description: Make a black PNG badge showing a skill name and its link, with clea
 Run from the repo root (PIL is installed; fonts are DejaVu):
 
 ```bash
-python3 .claude/skills/skill-badge/scripts/skill_badge.py "<skill-name>" "<link>" "<out.png>" 1:1 "<purpose: what it is for, one or two sentences>"
+python3 .claude/skills/skill-badge/scripts/skill_badge.py "<skill-name>" "<link>" "<out.png>" 1:1 "<purpose: pure English, 100+ words>"
 ```
 
-- Always pass a purpose line (5th arg): what the skill is for, in one or two sentences. Do not write "how to use" here; say what it does and why someone would use it.
+- Always pass a purpose text (5th arg): pure English, minimum 100 words. Say what the skill is for, what it does, and when someone would use it. Do not write "how to use" and do not use Tagalog.
+- The purpose text auto-shrinks to fit the canvas; keep it under ~140 words so it stays readable.
 - Use `1:1` when the user says 1:1 or square. Omit it, or pass `wide`, for a banner.
 - `<out.png>` goes in the session scratchpad, as an absolute path. Do not write it into the repo unless asked.
 - Link: use the GitHub tree URL of the skill folder, e.g. `https://github.com/jchackker301/jchackker301/tree/<branch>/.claude/skills/<name>`.
@@ -33,5 +34,6 @@ Send with SendUserFile (`display: render`, `status: normal`). Reply in one line.
 - Link ran off the right edge at 30px → wrap on `/` instead of one line.
 - Text too small, no hierarchy → larger name (230px square), label + rule + link, grey label.
 - Square looked top-heavy with empty bottom → start block at y≈290.
-- Badge had no instructions, people could not tell what it was for → added purpose line (5th arg) printed under the link. Write purpose, not "how to use".
+- Badge had no instructions, people could not tell what it was for → added purpose text (5th arg) printed under the link. Write purpose, not "how to use".
+- Purpose was one short Tagalog line → must be pure English, 100+ words.
 - Script path was `<skill-dir>` placeholder → use the full repo-relative path above.

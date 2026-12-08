@@ -48,7 +48,7 @@ def main():
     f_label = font(REG, 30)
     f_name = font(BOLD, 230 if square else 135)
     f_link = font(REG, 38 if square else 28)
-    f_use = font(REG, 34 if square else 24)
+    use_size = [34 if square else 24]   # purpose text, shrinks to fit the canvas
 
     def layout(d, y):
         """Draw the badge block starting at y. Returns the bottom y."""
@@ -71,6 +71,7 @@ def main():
             y += f_link.size + 14
 
         if usage:
+            f_use = font(REG, use_size[0])
             y += 30 if square else 20
             cur, lines = "", []
             for w in usage.split():
@@ -89,8 +90,10 @@ def main():
 
     # Pass 1: measure the block height, Pass 2: draw it vertically centered
     probe = ImageDraw.Draw(Image.new("RGB", (W, H)))
-    top = 0
-    height = layout(probe, top) - top
+    height = layout(probe, 0)
+    while height > H - 2 * P and use_size[0] > 16:
+        use_size[0] -= 2
+        height = layout(probe, 0)
     img = Image.new("RGB", (W, H), (0, 0, 0))
     d = ImageDraw.Draw(img)
     layout(d, (H - height) // 2)
