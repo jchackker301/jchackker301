@@ -46,9 +46,9 @@ def main():
     P = 90 if square else 70
 
     f_label = font(REG, 30)
-    f_name = font(BOLD, 170 if square else 135)
-    f_link = font(REG, 30 if square else 28)
-    use_size = [30 if square else 24]   # purpose text, shrinks to fit the canvas
+    f_name = font(BOLD, 150 if square else 135)
+    f_link = font(REG, 26 if square else 28)
+    use_size = [40 if square else 24]   # purpose text, shrinks to fit the canvas
 
     def layout(d, y):
         """Draw the badge block starting at y. Returns the bottom y."""

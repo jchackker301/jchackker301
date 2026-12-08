@@ -13,7 +13,7 @@ python3 .claude/skills/skill-badge/scripts/skill_badge.py "<skill-name>" "<link>
 ```
 
 - Always pass a purpose text (5th arg): pure English, minimum 100 words. Say what the skill is for, what it does, and when someone would use it. Do not write "how to use" and do not use Tagalog.
-- The purpose text auto-shrinks to fit the canvas; keep it under ~140 words so it stays readable.
+- The purpose text auto-shrinks to fit the canvas. For a large, readable 1:1 body, keep it at about 100–110 words. Longer text shrinks the font.
 - Use `1:1` when the user says 1:1 or square. Omit it, or pass `wide`, for a banner.
 - `<out.png>` goes in the session scratchpad, as an absolute path. Do not write it into the repo unless asked.
 - Link: use the GitHub tree URL of the skill folder, e.g. `https://github.com/jchackker301/jchackker301/tree/<branch>/.claude/skills/<name>`.
@@ -36,4 +36,5 @@ Send with SendUserFile (`display: render`, `status: normal`). Reply in one line.
 - Square looked top-heavy with empty bottom → start block at y≈290.
 - Badge had no instructions, people could not tell what it was for → added purpose text (5th arg) printed under the link. Write purpose, not "how to use".
 - Purpose was one short Tagalog line → must be pure English, 100+ words.
+- Body text looked tiny at 139 words → trimmed to ~104 words and set the 1:1 body start at 40px.
 - Script path was `<skill-dir>` placeholder → use the full repo-relative path above.
