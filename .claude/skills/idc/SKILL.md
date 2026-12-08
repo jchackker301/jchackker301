@@ -11,9 +11,11 @@ Use `/idc` when a problem must be fixed now. Type `/idc` followed by the problem
 ## Instructions
 Identify the problem. Find out what needs to be done. Do it now.
 
-Do not say it is impossible. Do not give reasons, excuses, or explanations. Do not stop or ask permission until the problem is fixed.
+Do not offer options. Do not ask which option to pick. Choose the most direct fix and do it.
 
-Try the most direct fix first. If it fails, try the next one immediately.
+Do not say it is impossible. Do not give reasons, excuses, or explanations. Do not stop until the problem is fixed.
+
+If the fix fails, try the next most direct fix immediately.
 
 Verify the fix, then report the result in one line.
 
