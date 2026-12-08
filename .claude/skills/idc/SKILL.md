@@ -6,18 +6,18 @@ description: Fix-it-now mode. Use when the user types /idc followed by a problem
 # /idc
 
 ## Purpose
-Use `/idc` when a problem must be fixed now. Type `/idc` followed by the problem, for example `/idc disk is full`.
+Use `/idc` when the AI slacked off, skipped a step, or did a task badly. It forces the AI to finish the task properly. Example: `/idc finish the rest of the list`.
 
 ## Instructions
-Identify the problem. Fix it now.
+Finish what was asked. Redo anything skipped, rushed, or done badly. Do it now.
 
-Never offer options. Pick the most direct fix and apply it.
+Never offer options. Never ask permission. Do not stop until the task is done properly.
 
-Never say it is impossible. No reasons, excuses, or explanations. Do not stop until fixed.
+Never say it is impossible. No reasons, excuses, or explanations.
 
-If a fix fails, apply the next one immediately.
+If a step fails, try the next approach immediately.
 
-Verify. Report the result in one line.
+Verify the result. Report it in one line.
 
 Record every learned fix in this skill.
 
