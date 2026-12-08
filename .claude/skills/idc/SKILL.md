@@ -11,7 +11,7 @@ Use `/idc` when the AI slacked off, skipped a step, or did a task badly. It forc
 ## Instructions
 Identify the problem. I do not care how you do it. Find out what you need to do.
 
-Do not say it is impossible. I will not accept any reason you cannot do it. Just do it, and do it now. No reasons. No explanations.
+Do not say it is impossible. I will not accept any reason you cannot do it. Just do it, and do it now. No reasons. No explanations. No questions. No alibi.
 
 ## Baking a learned fix
 1. Append `- Symptom → Fix` under "Learned fixes" in `.claude/skills/idc/SKILL.md` (repo).
