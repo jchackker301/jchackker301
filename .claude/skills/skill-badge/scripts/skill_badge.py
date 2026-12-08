@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Minimal black PNG badge: label, skill name, link.
-Usage: skill_badge.py NAME LINK OUT.png [1:1|wide]   (default: wide)
+Usage: skill_badge.py NAME LINK OUT.png [1:1|wide] [USAGE TEXT]   (default: wide)
 """
 import sys
 from PIL import Image, ImageDraw, ImageFont
@@ -36,10 +36,11 @@ def spaced(d, xy, text, f, fill, track):
         x += d.textlength(ch, font=f) + track
 
 def main():
-    if len(sys.argv) not in (4, 5):
+    if len(sys.argv) not in (4, 5, 6):
         sys.exit(__doc__)
     name, link, out = sys.argv[1:4]
-    ratio = sys.argv[4] if len(sys.argv) == 5 else "wide"
+    ratio = sys.argv[4] if len(sys.argv) >= 5 else "wide"
+    usage = sys.argv[5] if len(sys.argv) == 6 else ""
     square = ratio == "1:1"
     W, H = (1000, 1000) if square else (1200, 420)
     P = 90 if square else 70
@@ -73,6 +74,23 @@ def main():
     for line in wrap_link(d, link, f_link, W - 2 * P):
         d.text((P, y), line, font=f_link, fill=ACCENT)
         y += f_link.size + 14
+
+    if usage:
+        y += 30 if square else 20
+        f_use = font(REG, 34 if square else 24)
+        words, lines, cur = usage.split(), [], ""
+        for w in words:
+            test = (cur + " " + w).strip()
+            if d.textlength(test, font=f_use) > W - 2 * P and cur:
+                lines.append(cur)
+                cur = w
+            else:
+                cur = test
+        if cur:
+            lines.append(cur)
+        for line in lines:
+            d.text((P, y), line, font=f_use, fill=WHITE)
+            y += f_use.size + 12
 
     img.save(out, "PNG")
     print(out)
