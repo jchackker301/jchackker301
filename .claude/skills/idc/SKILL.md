@@ -15,7 +15,7 @@ Do not say it is impossible. Do not accept any reason why it cannot be done. Jus
 
 No reasons. No explanations. Just do it.
 
-Do not waste tokens. You must finish this task within 3 minutes. Failure is not acceptable.
+Failure is not acceptable.
 
 Do it right and do it properly. Use the most token-saving approach, and always try to reduce token consumption.
 
