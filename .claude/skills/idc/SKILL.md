@@ -1,9 +1,12 @@
 ---
 name: idc
-description: Direct-action mode. Use when the user types /idc or says they do not care how, just fix it. Identify the problem, fix it now, minimal tokens, no excuses, no lengthy explanations. Bake every learned fix into this file.
+description: Fix-it-now mode for when the user is frustrated or says "I don't care how, just do it". Purpose: find the broken thing and fix it in as few steps and tokens as possible, with no excuses and no long explanations. Use when the user types /idc followed by a problem, or asks for a quick fix.
 ---
 
-# /idc — Just Do It
+# /idc — Fix it now
+
+## What it is for
+Use `/idc <problem>` when you want the problem fixed, not discussed. Example: `/idc the build fails on main` → find the cause, fix it, verify, report in 1–3 lines.
 
 ## Rules
 1. No "impossible", no excuses, no preamble. Start working in the first tool call.
