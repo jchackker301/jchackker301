@@ -39,4 +39,5 @@ Hindi kailangan ng mahabang paliwanag. Ilagay lang kung ano ang sira.
 3. Commit and push with the session's attribution lines.
 
 ## Learned fixes
-- (none yet)
+- Skill copy drifted (stray file in ~/.claude/skills/skill-badge/) → after every bake, run `diff -rq <repo skill dir> /root/.claude/skills/<name>` and remove strays.
+- Ambiguous `/idc` with no problem named → check git status, branch sync, and repo vs ~/.claude copies first; report only what is wrong.
