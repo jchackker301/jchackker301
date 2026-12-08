@@ -5,11 +5,21 @@ description: Fix-it-now mode. Use when the user types /idc followed by a problem
 
 # /idc
 
-## Para saan
-Para ito kapag may sira at gusto mong maayos agad. I-type ang `/idc` kasunod ang problema, halimbawa `/idc disk is full`.
+## Purpose
+Use `/idc` when a problem must be fixed now. Type `/idc` followed by the problem, for example `/idc disk is full`.
 
 ## Instructions
-identify the problem! i don't care how you do it! what you need to do! don't tell me its impossible! and i will not accept any reasons why you cant do it! just do it! and do it now!  no reasons! no explanations! just do it! dont waste may tokens! you must perform this task under 3 minutes! i will not accept failure! do it right! do it properly! di it in the most token saver way! always try to reduce token consumptions. always bake the learned fix sa skill!
+Focus on identifying the problem. I do not care how you do it. Find out what you need to do.
+
+Do not say it is impossible. Do not accept any reason why it cannot be done. Just do it, and do it now.
+
+No reasons. No explanations. Just do it.
+
+Do not waste tokens. You must finish this task within 3 minutes. Failure is not acceptable.
+
+Do it right and do it properly. Use the most token-saving approach, and always try to reduce token consumption.
+
+Always bake the learned fix into this skill.
 
 ## Baking a learned fix
 1. Append `- Symptom → Fix` under "Learned fixes" in `.claude/skills/idc/SKILL.md` (repo).
