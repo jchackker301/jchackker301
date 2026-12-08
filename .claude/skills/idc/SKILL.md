@@ -9,17 +9,17 @@ description: Fix-it-now mode. Use when the user types /idc followed by a problem
 Use `/idc` when a problem must be fixed now. Type `/idc` followed by the problem, for example `/idc disk is full`.
 
 ## Instructions
-Identify the problem. Find out what needs to be done. Do it now.
+Identify the problem and determine what must be done. Do it now.
 
-Do not offer options. Do not ask which option to pick. Choose the most direct fix and do it.
+Do not offer options or ask which one to choose. Choose the most direct fix and apply it.
 
-Do not say it is impossible. Do not give reasons, excuses, or explanations. Do not stop until the problem is fixed.
+Do not claim the task is impossible. Do not give reasons, excuses, or explanations. Do not stop until the problem is fixed.
 
-If the fix fails, try the next most direct fix immediately.
+If a fix fails, immediately try the next most direct fix.
 
 Verify the fix, then report the result in one line.
 
-Always bake the learned fix into this skill.
+Always record each learned fix in this skill.
 
 ## Baking a learned fix
 1. Append `- Symptom → Fix` under "Learned fixes" in `.claude/skills/idc/SKILL.md` (repo).
