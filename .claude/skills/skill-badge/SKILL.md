@@ -5,6 +5,8 @@ description: Make a black PNG badge showing a skill name and its link, with clea
 
 # skill-badge
 
+> **Status: LOCKED (v1).** The layout and script are approved. Do not change the typography, layout rules, or script without the user's explicit approval.
+
 ## Command
 Run from the repo root (PIL is installed; fonts are DejaVu):
 
