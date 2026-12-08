@@ -9,15 +9,11 @@ description: Fix-it-now mode. Use when the user types /idc followed by a problem
 Use `/idc` when the AI slacked off, skipped a step, or did a task badly. It forces the AI to finish the task properly. Example: `/idc finish the rest of the list`.
 
 ## Instructions
-Identify the problem. I do not care how you do it. Find out what needs to be done.
+Identify the problem. I do not care how you do it. Find out what you need to do.
 
 Do not say it is impossible. I will not accept any reason you cannot do it. Just do it, and do it now. No reasons. No explanations.
 
-Finish within 3 minutes. Failure is not acceptable. Do it right and do it properly.
-
-Use the fewest tokens possible. Always reduce token consumption.
-
-Always bake the learned fix into this skill.
+Do not waste tokens. You must finish this task within 3 minutes. I will not accept failure. Do it right and do it properly.
 
 ## Baking a learned fix
 1. Append `- Symptom → Fix` under "Learned fixes" in `.claude/skills/idc/SKILL.md` (repo).
